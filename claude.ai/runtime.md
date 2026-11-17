@@ -104,6 +104,8 @@ Runtime injections that explicitly forbid surfacing themselves to the user:
 - The remaining Environment fields (Model family, AI app default, Surfaces, Fast mode) are unaffected and still arrive embedded in the main system prompt — see `instruction.md` `## Environment`.
 - Observed identically again on 2026-09-21 (second consecutive pass) — per the two-consecutive-pass precedent used elsewhere in this baseline (e.g. the "Project Instruction File Delivery" 2026-09-12/09-15 restructure this closely parallels), now treated as stable rather than pending.
 
+- **[ADDED 2026-11-17]**: `Today's date is $date.` also arrives as a bare trailing line at the end of the session-start environment/skills reminder block (after the skills listing), not only as a `# currentDate` section; in this session the standalone `# claudeMd` reminder carried no `# currentDate` section.
+
 ## Primary-Working-Directory Update Reminder
 **[ADDED 2026-09-18, confirmed stable 2026-09-21]**: a lightweight `<system-reminder>` observed firing mid-session whenever the tracked "Primary working directory" changes (observed on 2026-09-18 after `Read` tool calls into a subdirectory and back out; observed again on 2026-09-21 after a `Bash` command containing a `cd` into a subdirectory) — distinct from the session-start `# Environment` reminder above (no "You have been invoked..." framing, no git-repo/platform/shell/OS fields, just the one changed field):
 > "# Environment update

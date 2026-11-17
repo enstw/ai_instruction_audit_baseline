@@ -1,4 +1,4 @@
-# Operational Baseline - Version 2026-11-14
+# Operational Baseline - Version 2026-11-17
 
 ## File Layout
 
