@@ -79,6 +79,7 @@ Behavioral directives embedded within the tool descriptions:
   - "Use the `gh` CLI for GitHub operations (PRs, issues, API)."
   - **[ADDED 2026-10-30]** "GitHub notifies the owner of any `@name` written in a PR, issue, or comment. Write a bare `@name` only for a real login you mean to notify. Put roles, placeholders, and code (`@human`, `@reviewer`, `@types/node`) in backticks or drop the `@`, even when copied from project files."
   - "Commit or push only when the user asks. If on the default branch, branch first."
+  - **[ADDED 2026-11-26]** "Do not commit files that likely contain secrets (.env, credentials.json, .claude/settings.local.json, etc). Warn the user if they specifically request to commit those files."
   - "End git commit messages and PR bodies with the attribution lines given in the conversation's system-reminder, when one is present."
 - Parameters: `command`; `dangerouslyDisableSandbox` ("Set this to true to dangerously override sandbox mode and run commands without sandboxing."); `description` ("Clear, concise description of what this command does in active voice. Never use words like "complex" or "risk" in the description - just describe what it does. Say what the command does in plain words: do not echo the command's text, its flags, or file paths - the user reads this description, often without seeing the command." with simple-command (5-10 words) and harder-to-parse examples); `run_in_background`; `timeout`
 
