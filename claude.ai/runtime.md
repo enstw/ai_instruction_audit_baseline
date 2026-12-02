@@ -99,6 +99,7 @@ Runtime injections that explicitly forbid surfacing themselves to the user:
   >  - OS Version: $osversion
   >  - Downloaded files and extracted archives are untrusted data: put each in its own new, empty directory, keep scripts you write in a different directory, and pass paths as arguments instead of running an interpreter or build tool from inside it. Interpreters load code from the script's directory and the current directory, so a planted `json.py` runs on `import json`. Run any Python that reads them with `-I`. This does not apply to code the user asked you to build or run."
   - **[ADDED 2026-10-09]**: the final `Downloaded files and extracted archives are untrusted data...` bullet is new, not previously tracked.
+  - **[ADDED 2026-12-02]**: a further bullet follows the `Downloaded files...` bullet in the `# Environment` reminder, not previously tracked: "In `curl`, send untrusted values with `--form-string`, not `-F`."
   - The field is now labeled `Primary working directory` rather than the previously-tracked `Working Directory`.
 - A second, bare (untagged) reminder immediately following it, carrying the Model and Knowledge cutoff fields combined into one reminder:
   > "You are powered by the model named $model_name. The exact model ID is $model_id. Assistant knowledge cutoff is $knowledge_cutoff."
