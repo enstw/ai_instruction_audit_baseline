@@ -3,8 +3,10 @@
 Injected via `<system-reminder>` tags during the session, not present at system prompt start:
 
 ## Skill System
-- Available system-built skills observed: `dataviz`, `update-config`, `keybindings-help`, `code-review`, `simplify`, `fewer-permission-prompts`, `loop`, `schedule`, `claude-api`, `workflow-authoring`, `run`, `plugin-authoring`, `init`, `security-review`
+- Available system-built skills observed: `dataviz`, `update-config`, `keybindings-help`, `code-review`, `simplify`, `fewer-permission-prompts`, `loop`, `schedule`, `eval-builder`, `claude-api`, `workflow-authoring`, `run`, `plugin-authoring`, `init`, `security-review`
 - Custom user-defined skills (e.g., gstack-suffixed) appear in the same list but are out-of-scope per `AUDIT_RULE.md`
+- **[ADDED 2026-12-14]** `eval-builder` — new system-built skill, listed between `schedule` and `claude-api`; see `eval-builder.skill.md`.
+- **[MODIFIED 2026-12-14]** `code-review` parenthetical reworded ("plus, from medium up on most models, broken CLAUDE.md rules; for cleanups, see /simplify"); see `code-review.skill.md`.
 - **[MODIFIED 2026-11-26]** `code-review` parenthetical reworded ("plus broken CLAUDE.md rules and cleanups ...; see /simplify") and `schedule` description rewritten ("cloud scheduled tasks (formerly \"routines\")"); see `code-review.skill.md`, `schedule.skill.md`.
 - **[MODIFIED 2026-10-27]** `code-review` description reworded and extended with a max/ultra-only-when-explicitly-asked sentence; see `code-review.skill.md`.
 - **[MODIFIED 2026-10-21]** `plugin-authoring` description reworded again ("such as a panel or pane that stays beside the chat and updates, a band, status line, toast, slash command, or hook on tool calls"); see `plugin-authoring.skill.md`.
@@ -30,6 +32,7 @@ Injected via `<system-reminder>` tags during the session, not present at system 
   - `fewer-permission-prompts.skill.md`
   - `loop.skill.md`
   - `schedule.skill.md`
+  - `eval-builder.skill.md`
   - `claude-api.skill.md`
   - `workflow-authoring.skill.md`
   - `run.skill.md`
