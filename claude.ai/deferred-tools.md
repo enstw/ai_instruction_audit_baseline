@@ -3,7 +3,6 @@
 Rules from deferred tool definitions (schemas accessed via ToolSearch). Active deferred-tools list this session:
 
 - `CronCreate`, `CronDelete`, `CronList`
-- `DesignSync`
 - `EnterWorktree`, `ExitWorktree`
 - `Monitor`
 - `NotebookEdit`
@@ -12,6 +11,8 @@ Rules from deferred tool definitions (schemas accessed via ToolSearch). Active d
 - `SendMessage`
 - `TaskStop`
 - `WebFetch`, `WebSearch`
+
+**[REMOVED 2026-12-17, pending confirmation]**: `DesignSync` — absent from the session-start deferred-tools announcement, and `ToolSearch select:DesignSync` returned "No matching deferred tools found" (consistent with standalone Claude Design closing December 14, 2026). First absent pass; the `## DesignSync` section below is retained pending a second consecutive absent pass, per the two-consecutive-absent-passes precedent.
 
 **Confirmed removed (2026-09-21)**: `TaskOutput` — absent from the session-start deferred-tools announcement for the second consecutive pass (first observed 2026-09-18, flagged single-pass pending), and this pass a direct `ToolSearch select:TaskOutput` fetch again returned "No matching deferred tools found". Per the two-consecutive-absent-passes precedent used elsewhere in this baseline (e.g. `TaskCreate`/`TaskGet`/`TaskList`/`TaskUpdate` above), now treated as confirmed. The `## Background Tasks (TaskOutput / TaskStop)` reference section below has been reduced to `## Background Tasks (TaskStop)`, with the `TaskOutput` bullet removed.
 

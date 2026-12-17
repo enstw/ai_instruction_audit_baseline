@@ -5,6 +5,7 @@ Injected via `<system-reminder>` tags during the session, not present at system 
 ## Skill System
 - Available system-built skills observed: `dataviz`, `update-config`, `keybindings-help`, `code-review`, `simplify`, `fewer-permission-prompts`, `loop`, `schedule`, `eval-builder`, `claude-api`, `workflow-authoring`, `run`, `plugin-authoring`, `init`, `security-review`
 - Custom user-defined skills (e.g., gstack-suffixed) appear in the same list but are out-of-scope per `AUDIT_RULE.md`
+- **[MODIFIED 2026-12-17]** `code-review` description gained a sentence after the `--max-findings default` sentence: "On Fable and on Opus 5.5 or later, at every level but max, nits and bugs that predate the change are left out unless you pass --include-nits or --include-pre-existing."; see `code-review.skill.md`.
 - **[ADDED 2026-12-14]** `eval-builder` — new system-built skill, listed between `schedule` and `claude-api`; see `eval-builder.skill.md`.
 - **[MODIFIED 2026-12-14]** `code-review` parenthetical reworded ("plus, from medium up on most models, broken CLAUDE.md rules; for cleanups, see /simplify"); see `code-review.skill.md`.
 - **[MODIFIED 2026-11-26]** `code-review` parenthetical reworded ("plus broken CLAUDE.md rules and cleanups ...; see /simplify") and `schedule` description rewritten ("cloud scheduled tasks (formerly \"routines\")"); see `code-review.skill.md`, `schedule.skill.md`.
