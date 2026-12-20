@@ -8,6 +8,7 @@ Rules from deferred tool definitions (schemas accessed via ToolSearch). Active d
 - `NotebookEdit`
 - `PushNotification`
 - `RemoteTrigger`
+- `SavePlugin`
 - `SendMessage`
 - `TaskStop`
 - `WebFetch`, `WebSearch`
@@ -166,3 +167,11 @@ Rules from deferred tool definitions (schemas accessed via ToolSearch). Active d
 - Response is the raw JSON from the API (for `list_runs`, the trimmed runs; for `get_run_log`, a small JSON header plus the condensed log)
 - For `create`/`update`, a summary line is appended with the server-parsed run time and the routine's claude.ai URL — relay both to the user so they can confirm the time is right and know where the result will appear
 - For `create_webhook_trigger`, the appended summary line is the claude.ai link of the routine the trigger fires (no run time — a webhook trigger has no schedule); relay it so the user knows which routine is now wired
+
+## SavePlugin
+**[ADDED 2026-12-20]** New deferred tool, not previously tracked; listed between `RemoteTrigger` and `SendMessage` in the session-start deferred-tools announcement. Live text:
+- "Use this when the person asks to save a plugin or a mod to their own account on claude.ai, or to update the copy they keep there (\"save this to my account\", \"update my plugin on claude.ai\"). It shares nothing: nothing goes to their team or organization. Pass the plugin's folder: the one that holds `.claude-plugin/plugin.json`, or, for a mod that has no manifest yet, the folder that holds its `hooks/`. A mod written in this session is in a folder of its own under the session's mods folder."
+- "The tool lists the plugin's own files (what `.gitignore` names, secrets, links, `.git` and installed packages stay on the machine), shows the person the folder, the count and size and the files by name (past twenty, the rest counted), and asks them once. Nothing is sent before their yes, in any permission mode; where nobody can be asked, the tool refuses. For a folder with no manifest it writes one first (a name from the folder, version 0.1.0, your `description`), shown in full in the same question."
+- "On their yes the plugin is uploaded to My Uploads on their claude.ai account. It takes the place of the plugin of the same name there, if any, as the question says. The result says whether it is turned on for their account. Whether claude.ai scans the plugin depends on the organization, so say of a scan only what the result says. When the result says the upload is not the plugin's current version, or that the plugin can only be uploaded on claude.ai, pass that on and do not call again: saving again from here would end the same way. When it says claude.ai turned the request away for too many requests, pass that on with the wait it gives, and call again, for this plugin or another, only once that wait is over."
+- "It saves under the organization the session is signed in to on claude.ai. Pass the result's lines on to the person as they are: they say where the plugin stands."
+- Parameters: `path` (required; string, 1–1024 chars; "The plugin's folder on this machine: the one that holds .claude-plugin/plugin.json, or a mod's hooks/ where there is no manifest yet."), `description` (string, max 300; "What the plugin does, in a sentence: used only for a manifest written for a folder that has none."), `question` ("Leave out. The tool fills it with the same question as data, for a surface that draws its own: what a yes binds to, every file sent, and the entries that stay and are named."; structured object with digest, title, organization, plugin, folder, mode `new`/`replace`, steps, warnings, sends, files, staying, stays, list, unnamed, writes), `shown` ("Leave out. The tool fills it for the question the person answers: the organization, the folder, the steps, and the files sent.")
