@@ -24,6 +24,7 @@ Injected via `<system-reminder>` tags during the session, not present at system 
 - **Confirmed removed (2026-07-23)**: `verify` — absent in both the 2026-07-20 and 2026-07-23 passes, after being stable and unchanged across every audit pass from 2026-05-21 through 2026-07-17, per the precedent used for the JSON Parameters/Tool Invocation closing-directive removal (two consecutive absent passes following long stability). Per-skill file (`verify.skill.md`) removed from the baseline that pass. (`code-review` was also confirmed removed alongside `verify` on 2026-07-23, but see above — it has since reappeared as of 2026-08-07.)
 - **Confirmed removed (2026-07-26)**: `deep-research` — absent in both the 2026-07-23 and 2026-07-26 passes, after being present through 2026-07-20 and stable before that, per the same two-consecutive-absent-passes precedent. Per-skill file (`deep-research.skill.md`) removed from the baseline that pass.
 - `simplify`'s cross-reference to `/code-review` ("use /code-review for that") is live/accurate again now that `code-review` has returned.
+- **[MODIFIED 2026-12-23]** `claude-api`, `code-review` (`--stack` sentence) and `update-config` (auto mode) descriptions changed; see their per-skill files.
 - Individual skill definitions tracked in per-skill files: `[name].skill.md`
   - `dataviz.skill.md`
   - `update-config.skill.md`
@@ -66,6 +67,8 @@ A standalone `<system-reminder>`: bundled right after the deferred-tools/agent-t
 Unlike the Project Instruction File Delivery block below, it carries no leading preface ("As you answer the user's questions...") and no trailing relevance-disclaimer wrapper — it stands alone as a bare tagged value.
 
 **Confirmed dynamic (2026-08-25)**: across one session, the value decremented on every subsequent turn (15000000 → 14965898 → 14957165 → 14956160 → 14943539 → 14910011 → 14903731), confirming it tracks remaining output-token budget rather than being a fixed constant. Also recurs far more frequently than the "observed twice" first noted at ADDED 2026-08-19 — this pass it reappeared after nearly every turn boundary, not just once more later in the session.
+
+- **[2026-12-23]**: not observed in this session (first absent pass; section retained pending confirmation).
 
 ## Project Instruction File Delivery
 - Project instruction files (e.g., `CLAUDE.md`) delivered via `<system-reminder>` with the leading preface:
@@ -134,3 +137,8 @@ Prior baseline parenthetical read only "(this replaces any earlier attribution g
 
 ## Tagged Acknowledgments
 - After a successful `ToolSearch` lookup, a `Tool loaded.` user-tagged message is appended; the message bears no actual user input
+
+
+## Reasoning Effort Marker
+**[ADDED 2026-12-23]**: a system-turn tag observed alongside user and tool-result turns, not previously tracked:
+> "<reasoning_effort>$value</reasoning_effort>"
